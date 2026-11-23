@@ -3984,12 +3984,12 @@
       {
         "skill": "Herblore",
         "level": 16,
-        "boostable": true
+        "boostable": false
       },
       {
         "skill": "Construction",
         "level": 15,
-        "boostable": true
+        "boostable": false
       }
     ],
     "questReqs": ["Priest in Peril"],
@@ -4001,6 +4001,51 @@
     "members": true,
     "skillReqs": [],
     "questReqs": [],
+    "questPoints": 0
+  },
+  "A New Leaf": {
+    "name": "A New Leaf",
+    "difficulty": "intermediate",
+    "members": true,
+    "skillReqs": [
+      {
+        "skill": "Farming",
+        "level": 45,
+        "boostable": false
+      },
+      {
+        "skill": "Cooking",
+        "level": 35,
+        "boostable": false
+      },
+      {
+        "skill": "Herblore",
+        "level": 32,
+        "boostable": false
+      }
+    ],
+    "questReqs": ["Priest in Peril"],
+    "questPoints": 0
+  },
+  "Rag and Bone Man III": {
+    "name": "Rag and Bone Man III",
+    "difficulty": "experienced",
+    "members": true,
+    "skillReqs": [
+      {
+        "skill": "Slayer",
+        "level": 58,
+        "boostable": false
+      }
+    ],
+    "questReqs": [
+      "Rag and Bone Man II",
+      "Dragon Slayer I",
+      "The Great Brain Robbery",
+      "Defender of Varrock",
+      "Tower of Life",
+      "A Soul's Bane"
+    ],
     "questPoints": 0
   }
 }
