@@ -3842,22 +3842,22 @@
       {
         "skill": "Sailing",
         "level": 65,
-        "boostable": true
+        "boostable": false
       },
       {
         "skill": "Agility",
         "level": 65,
-        "boostable": true
+        "boostable": false
       },
       {
         "skill": "Woodcutting",
         "level": 56,
-        "boostable": true
+        "boostable": false
       },
       {
         "skill": "Fletching",
         "level": 54,
-        "boostable": true
+        "boostable": false
       }
     ],
     "questReqs": ["The Fremennik Exiles", "Olaf's Quest", "Pandemonium"],
