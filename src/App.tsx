@@ -1,8 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
 import { ErrorBoundary } from 'react-error-boundary';
 import { Toaster } from 'sonner';
+import { ConsentBanner } from './components/ConsentBanner';
 import { ConfirmHost } from './components/ui/confirm';
+import { GOOGLE_ADS } from './analytics/config';
 import { EditorPage } from './pages/EditorPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { SharedViewPage } from './pages/SharedViewPage';
 
 function ErrorFallback({ error }: { error: unknown }) {
@@ -32,7 +35,9 @@ function App() {
       <Routes>
         <Route path="/" element={<EditorPage />} />
         <Route path="/shared" element={<SharedViewPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
       </Routes>
+      {GOOGLE_ADS.enabled && <ConsentBanner />}
     </ErrorBoundary>
   );
 }

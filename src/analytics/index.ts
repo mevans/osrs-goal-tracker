@@ -1,8 +1,15 @@
-type EventProperties = Record<string, string | number | boolean>;
+import type { TrackEvent } from './events';
+import { initGoogleAds, trackGoogleAds } from './google-ads';
+import { trackPlausible } from './plausible';
 
-function track(event: string, props?: EventProperties): void {
-  if (typeof window.plausible === 'undefined') return;
-  window.plausible(event, props ? { props } : undefined);
+const providers: TrackEvent[] = [trackPlausible, trackGoogleAds];
+
+const track: TrackEvent = (event, props) => {
+  for (const send of providers) send(event, props);
+};
+
+export function initAnalytics(): void {
+  initGoogleAds();
 }
 
 export const analytics = {
@@ -20,9 +27,3 @@ export const analytics = {
   deviceSyncJoined: () => track('Device Sync Joined'),
   deviceSyncConflict: (choice: string) => track('Device Sync Conflict', { choice }),
 };
-
-declare global {
-  interface Window {
-    plausible?: (event: string, options?: { props?: EventProperties }) => void;
-  }
-}

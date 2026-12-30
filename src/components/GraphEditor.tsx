@@ -339,6 +339,7 @@ export function GraphEditor() {
       useGraphStore
         .getState()
         .addNodeWithEdge({ ...result, position: pendingConnection.position }, edgeSpec);
+      analytics.nodeCreated(result.type);
       setPendingConnection(undefined);
     },
     [pendingConnection],

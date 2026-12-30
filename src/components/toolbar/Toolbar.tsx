@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useReactFlow } from '@xyflow/react';
 import { toast } from 'sonner';
 import { useGraphStore } from '../../store/graph-store';
@@ -11,7 +12,9 @@ import { PlayerProfileDialog } from './PlayerProfileDialog';
 import { exportToJson, importFromJson } from '../../engine/serialization';
 import { usePlayerStore } from '../../store/player-store';
 import { useSyncStore } from '../../store/sync-store';
+import { useConsentStore } from '../../store/consent-store';
 import { analytics } from '../../analytics';
+import { GOOGLE_ADS } from '../../analytics/config';
 import { confirm } from '../ui/confirm';
 
 function Icon({ children }: { children: ReactNode }) {
@@ -228,6 +231,20 @@ export function Toolbar({ onOpenChangelog, hasUnseenChangelog }: ToolbarProps) {
                   <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-brand align-middle" />
                 )}
               </button>
+              {GOOGLE_ADS.enabled && (
+                <button
+                  onClick={() => {
+                    useConsentStore.getState().openSettings();
+                    setShowMenu(false);
+                  }}
+                  className={menuItemClass}
+                >
+                  Cookie settings
+                </button>
+              )}
+              <Link to="/privacy" className={`${menuItemClass} block`}>
+                Privacy policy
+              </Link>
               <a
                 href="https://github.com/mevans/osrs-goal-tracker/issues/new"
                 target="_blank"

@@ -54,7 +54,13 @@
     <script async src="https://plausible.io/js/pa-T10y1t2t_WTVGg66LGaH4.js"></script>
     <script>
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
+      // Share links carry the whole plan in the URL hash, so never send the hash.
+      plausible.init({
+        transformRequest: function (payload) {
+          payload.u = payload.u.split('#')[0];
+          return payload;
+        },
+      });
     </script>
   </head>
   <body>
