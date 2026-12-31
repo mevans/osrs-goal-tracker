@@ -2,6 +2,7 @@ import { useGraphStore } from './graph-store';
 import { saveToLocalStorage, loadFromLocalStorage } from '../engine/serialization';
 import { useSyncStore } from './sync-store';
 import { isApplyingRemote, pullOnce, pushOnce } from '../sync/run-sync';
+import { isExampleActive } from './example-session';
 
 let localDebounce: ReturnType<typeof setTimeout> | undefined;
 let cloudDebounce: ReturnType<typeof setTimeout> | undefined;
@@ -17,6 +18,8 @@ export function initPersistence(): void {
     if (state.nodes === prev.nodes && state.edges === prev.edges && state.notes === prev.notes) {
       return;
     }
+
+    if (isExampleActive()) return;
 
     clearTimeout(localDebounce);
     localDebounce = setTimeout(() => {

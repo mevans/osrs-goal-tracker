@@ -209,16 +209,22 @@ export interface NodeFormResult {
 
 interface NodeDialogProps {
   initialNode?: GraphNode;
+  initialType?: NodeType;
   onSubmit: (result: NodeFormResult) => void;
   onClose: () => void;
 }
 
 // --- Component ---
 
-export function NodeDialog({ initialNode, onSubmit, onClose }: NodeDialogProps) {
+export function NodeDialog({
+  initialNode,
+  initialType = 'task',
+  onSubmit,
+  onClose,
+}: NodeDialogProps) {
   const isEdit = initialNode !== undefined;
 
-  const [type, setType] = useState<NodeType>(initialNode?.type ?? 'task');
+  const [type, setType] = useState<NodeType>(initialNode?.type ?? initialType);
   const [title, setTitle] = useState(
     initialNode?.type === 'goal' || initialNode?.type === 'task' ? (initialNode.title ?? '') : '',
   );

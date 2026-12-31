@@ -39,6 +39,9 @@ import { buildRfNodes, buildRfEdges, preserveDraggingPositions } from './rfHelpe
 import logoUrl from '../assets/logo.png';
 import { GraphLegend } from './GraphLegend';
 import { GraphControls } from './GraphControls';
+import { useOnboardingStore } from '../store/onboarding-store';
+import { completeExamplePrayer, useExamplePrayerDone } from '../store/example-session';
+import { EXAMPLE_NODE_IDS } from '../engine/example-graph';
 
 const nodeTypes = { custom: CustomNode, foldGroup: FoldGroupNode };
 const edgeTypes = { requires: RequiresEdge, improves: ImprovesEdge };
@@ -80,18 +83,32 @@ export function GraphEditor() {
   const { editingNodeId, setEditingNodeId, setShowHelp } = useUIStore();
   const hideCompleted = usePreferencesStore((s) => s.hideCompleted);
   const toggleHideCompleted = usePreferencesStore((s) => s.toggleHideCompleted);
+  const exampleActive = useOnboardingStore((s) => s.exampleActive);
+  const exampleStep = useOnboardingStore((s) => s.exampleStep);
+  const exampleStatus = useOnboardingStore((s) => s.exampleStatus);
+  const prayerDone = useExamplePrayerDone();
 
   // Auto-complete skill nodes when player data changes
   const playerSkills = usePlayerStore((s) => s.skills);
   useEffect(() => {
+    if (exampleActive) return;
     useGraphStore.getState().syncPlayerData(playerSkills);
-  }, [playerSkills]);
+  }, [playerSkills, exampleActive]);
 
   // Auto-update kill node KC counters when boss KC data changes
   const playerBossKcs = usePlayerStore((s) => s.bossKcs);
   useEffect(() => {
+    if (exampleActive) return;
     useGraphStore.getState().syncBossKcs(playerBossKcs);
-  }, [playerBossKcs]);
+  }, [playerBossKcs, exampleActive]);
+
+  useEffect(() => {
+    if (!exampleActive || nodes.length === 0) return;
+    const timer = window.setTimeout(() => {
+      fitView({ padding: 0.2, duration: 400 });
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [exampleActive, nodes.length, fitView]);
 
   // Paste at viewport center rather than a fixed offset
   const pasteAtViewportCenter = useCallback(async () => {
@@ -128,10 +145,24 @@ export function GraphEditor() {
         edges,
         selectedNodeIds,
         selectedEdgeIds,
-        hideCompleted,
+        hideCompleted: hideCompleted && !exampleActive,
       }),
-    [nodes, edges, selectedNodeIds, selectedEdgeIds, hideCompleted],
+    [nodes, edges, selectedNodeIds, selectedEdgeIds, hideCompleted, exampleActive],
   );
+
+  // What the first-run walkthrough is pointing at, if anything
+  const exampleFocus = useMemo(() => {
+    if (!exampleActive) return undefined;
+    if (exampleStep === 2) {
+      const ids = nodes.filter((n) => view.statuses.get(n.id) === exampleStatus).map((n) => n.id);
+      return { nodeIds: new Set(ids), pulseId: undefined };
+    }
+    if (exampleStep === 3) {
+      const nodeIds = new Set<string>([EXAMPLE_NODE_IDS.prayer, EXAMPLE_NODE_IDS.jad]);
+      return { nodeIds, pulseId: prayerDone ? EXAMPLE_NODE_IDS.jad : EXAMPLE_NODE_IDS.prayer };
+    }
+    return undefined;
+  }, [exampleActive, exampleStep, exampleStatus, prayerDone, nodes, view.statuses]);
 
   // Close edit dialog when selection changes
   useEffect(() => {
@@ -184,16 +215,27 @@ export function GraphEditor() {
       preserveDraggingPositions(
         previous,
         buildRfNodes(view.visibleNodes, nodes, view.statuses, {
-          highlightedIds: view.highlightedNodeIds,
+          highlightedIds: exampleFocus?.nodeIds ?? view.highlightedNodeIds,
           selectedNodeIds,
-        }),
+        }).map((node) =>
+          node.id === exampleFocus?.pulseId ? { ...node, className: 'example-pulse' } : node,
+        ),
       ),
     );
-  }, [view, nodes, selectedNodeIds]);
+  }, [view, nodes, selectedNodeIds, exampleFocus]);
 
   useEffect(() => {
-    setRfEdges(buildRfEdges(view.visibleEdges, view.highlightedEdgeIds, selectedEdgeIds));
-  }, [view, selectedEdgeIds]);
+    const focusEdgeIds =
+      exampleFocus &&
+      new Set(
+        view.visibleEdges
+          .filter((e) => exampleFocus.nodeIds.has(e.from) && exampleFocus.nodeIds.has(e.to))
+          .map((e) => e.id),
+      );
+    setRfEdges(
+      buildRfEdges(view.visibleEdges, focusEdgeIds ?? view.highlightedEdgeIds, selectedEdgeIds),
+    );
+  }, [view, selectedEdgeIds, exampleFocus]);
 
   const onNodesChange = useCallback(
     async (changes: NodeChange[]) => {
@@ -364,7 +406,15 @@ export function GraphEditor() {
         snapToGrid
         snapGrid={[20, 20]}
         colorMode="dark"
-        deleteKeyCode={['Delete', 'Backspace']}
+        nodesDraggable={!exampleActive}
+        nodesConnectable={!exampleActive}
+        elementsSelectable={!exampleActive}
+        nodesFocusable={!exampleActive}
+        edgesFocusable={!exampleActive}
+        onNodeClick={(_, node) => {
+          if (node.id === EXAMPLE_NODE_IDS.prayer) completeExamplePrayer();
+        }}
+        deleteKeyCode={exampleActive ? null : ['Delete', 'Backspace']}
         multiSelectionKeyCode="Shift"
         selectionMode={SelectionMode.Partial}
         proOptions={{ hideAttribution: true }}
@@ -397,7 +447,7 @@ export function GraphEditor() {
         )}
       </ReactFlow>
 
-      {nodes.length === 0 && <EmptyState />}
+      {nodes.length === 0 && !exampleActive && <EmptyState />}
 
       {pendingConnection && (
         <NodeDialog
@@ -431,16 +481,13 @@ function EmptyState() {
           <img src={logoUrl} alt="" aria-hidden="true" className="h-28 w-auto max-w-none" />
         </div>
         <p className="text-sm text-stone-400 mb-6 leading-relaxed">
-          Map out your OSRS grind. Chain together quests, skill targets, and unlocks — see what you
-          can do <span className="text-stone-200">now</span>, what's{' '}
-          <span className="text-stone-600">blocked</span>, and where the biggest{' '}
-          <span className="text-amber-400">bottlenecks</span> are.
+          Add a goal, quest, or skill target to start mapping your grind.
         </p>
         <button
           onClick={() => useUIStore.getState().setShowAddNode(true)}
           className="px-4 py-2 text-sm font-medium text-white bg-amber-700 hover:bg-amber-600 rounded transition-colors"
         >
-          + Start your grind
+          + Add goal
         </button>
       </div>
     </div>

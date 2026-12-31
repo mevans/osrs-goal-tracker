@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { NodeType } from '../engine/types';
 
 interface UIState {
   editingNodeId: string | undefined;
@@ -8,7 +9,9 @@ interface UIState {
   showShortcutHints: boolean;
   setShowShortcutHints: (show: boolean) => void;
   showAddNode: boolean;
-  setShowAddNode: (show: boolean) => void;
+  /** Type preselected in the add dialog. */
+  addNodeType: NodeType;
+  setShowAddNode: (show: boolean, type?: NodeType) => void;
 }
 
 export const useUIStore = create<UIState>()((set) => ({
@@ -19,5 +22,6 @@ export const useUIStore = create<UIState>()((set) => ({
   showShortcutHints: false,
   setShowShortcutHints: (show) => set({ showShortcutHints: show }),
   showAddNode: false,
-  setShowAddNode: (show) => set({ showAddNode: show }),
+  addNodeType: 'task',
+  setShowAddNode: (show, type = 'task') => set({ showAddNode: show, addNodeType: type }),
 }));

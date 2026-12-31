@@ -35,3 +35,26 @@
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
+
+/* First-run example: draw the eye to the node the walkthrough is talking about */
+.react-flow__node.example-pulse > div {
+  box-shadow: 0 0 0 4px rgb(245 158 11 / 0.75);
+  animation: example-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes example-pulse {
+  50% {
+    box-shadow: 0 0 0 10px rgb(245 158 11 / 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__node.example-pulse > div {
+    animation: none;
+  }
+}
+
+/* First-run example: only the graph and the dialog, no canvas chrome */
+.example-focus .react-flow__panel {
+  display: none;
+}

@@ -18,6 +18,8 @@ import {
 } from '../changelog';
 import { useChangelogHydrated, useChangelogStore } from '../store/changelog-store';
 import { useGraphStore } from '../store/graph-store';
+import { useOnboardingReady, useOnboardingStore } from '../store/onboarding-store';
+import { ExampleChromeDim, ExampleWalkthrough } from '../components/ExampleWalkthrough';
 
 export function EditorPage() {
   const [manualOpen, setManualOpen] = useState(false);
@@ -25,7 +27,9 @@ export function EditorPage() {
   const hydrated = useChangelogHydrated();
   const lastSeenId = useChangelogStore((s) => s.lastSeenId);
   const nodes = useGraphStore((s) => s.nodes);
-  const engagedNodeCount = getEngagedNodeCount(nodes);
+  const exampleActive = useOnboardingStore((s) => s.exampleActive);
+  const onboardingReady = useOnboardingReady();
+  const engagedNodeCount = !onboardingReady || exampleActive ? 0 : getEngagedNodeCount(nodes);
   useAutoSyncPlayer();
   useGraphSync();
   const syncConflict = useSyncStore((s) => s.status === 'conflict');
@@ -48,19 +52,28 @@ export function EditorPage() {
     <ReactFlowProvider>
       <KeyboardHelp />
       <div className="h-screen flex flex-col bg-surface-900 text-white">
-        <Toolbar
-          onOpenChangelog={openChangelog}
-          hasUnseenChangelog={
-            hydrated && hasUnseenChangelog(lastSeenId, engagedNodeCount) && !autoDismissed
-          }
-        />
+        <div className="relative" inert={exampleActive || undefined}>
+          <Toolbar
+            onOpenChangelog={openChangelog}
+            hasUnseenChangelog={
+              hydrated && hasUnseenChangelog(lastSeenId, engagedNodeCount) && !autoDismissed
+            }
+          />
+          {exampleActive && <ExampleChromeDim />}
+        </div>
 
         <EditorGraphActions>
-          <div className="flex-1 flex overflow-hidden">
-            <div className="flex-1">
+          <div className="relative flex-1 flex overflow-hidden">
+            <div
+              className={`relative flex-1 ${exampleActive ? 'example-focus bg-[#1a1714] pb-64' : ''}`}
+            >
               <GraphEditor />
+              {exampleActive && <ExampleWalkthrough />}
             </div>
-            <SidePanel />
+            <div className="relative shrink-0" inert={exampleActive || undefined}>
+              <SidePanel />
+              {exampleActive && <ExampleChromeDim />}
+            </div>
           </div>
         </EditorGraphActions>
       </div>

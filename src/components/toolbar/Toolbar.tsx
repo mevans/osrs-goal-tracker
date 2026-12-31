@@ -73,6 +73,7 @@ interface ToolbarProps {
 
 export function Toolbar({ onOpenChangelog, hasUnseenChangelog }: ToolbarProps) {
   const showAddNode = useUIStore((s) => s.showAddNode);
+  const addNodeType = useUIStore((s) => s.addNodeType);
   const setShowAddNode = useUIStore.getState().setShowAddNode;
   const [showShare, setShowShare] = useState(false);
   const [showPlayerProfile, setShowPlayerProfile] = useState(false);
@@ -277,7 +278,13 @@ export function Toolbar({ onOpenChangelog, hasUnseenChangelog }: ToolbarProps) {
         className="hidden"
       />
 
-      {showAddNode && <NodeDialog onSubmit={handleAddNode} onClose={() => setShowAddNode(false)} />}
+      {showAddNode && (
+        <NodeDialog
+          initialType={addNodeType}
+          onSubmit={handleAddNode}
+          onClose={() => setShowAddNode(false)}
+        />
+      )}
       {showShare && <ShareDialog onClose={() => setShowShare(false)} />}
       {showPlayerProfile && <PlayerProfileDialog onClose={() => setShowPlayerProfile(false)} />}
     </>
