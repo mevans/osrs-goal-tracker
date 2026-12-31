@@ -142,132 +142,132 @@
   {
     "id": "K'ril Tsutsaroth",
     "name": "K'ril Tsutsaroth",
-    "womKey": "lunar_chests"
+    "womKey": "kril_tsutsaroth"
   },
   {
     "id": "Kalphite Queen",
     "name": "Kalphite Queen",
-    "womKey": "king_black_dragon"
+    "womKey": "kalphite_queen"
   },
   {
     "id": "King Black Dragon",
     "name": "King Black Dragon",
-    "womKey": "kraken"
+    "womKey": "king_black_dragon"
   },
   {
     "id": "Kraken",
     "name": "Kraken",
-    "womKey": "kreearra"
+    "womKey": "kraken"
   },
   {
     "id": "Kree'Arra",
     "name": "Kree'Arra",
-    "womKey": "kril_tsutsaroth"
+    "womKey": "kreearra"
   },
   {
     "id": "Lunar Chests",
     "name": "Lunar Chests",
-    "womKey": "mad_angel"
+    "womKey": "lunar_chests"
   },
   {
     "id": "Mad Angel",
     "name": "Mad Angel",
-    "womKey": "maggot_king"
+    "womKey": "mad_angel"
   },
   {
     "id": "Maggot King",
     "name": "Maggot King",
-    "womKey": "mimic"
+    "womKey": "maggot_king"
   },
   {
     "id": "Mimic",
     "name": "Mimic",
-    "womKey": "nex"
+    "womKey": "mimic"
   },
   {
     "id": "Nex",
     "name": "Nex",
-    "womKey": "nightmare"
+    "womKey": "nex"
   },
   {
     "id": "Nightmare",
     "name": "Nightmare",
-    "womKey": "phosanis_nightmare"
+    "womKey": "nightmare"
   },
   {
     "id": "Obor",
     "name": "Obor",
-    "womKey": "phantom_muspah"
+    "womKey": "obor"
   },
   {
     "id": "Phantom Muspah",
     "name": "Phantom Muspah",
-    "womKey": "sarachnis"
+    "womKey": "phantom_muspah"
   },
   {
     "id": "Phosani's Nightmare",
     "name": "Phosani's Nightmare",
-    "womKey": "obor"
+    "womKey": "phosanis_nightmare"
   },
   {
     "id": "Sarachnis",
     "name": "Sarachnis",
-    "womKey": "scorpia"
+    "womKey": "sarachnis"
   },
   {
     "id": "Scorpia",
     "name": "Scorpia",
-    "womKey": "scurrius"
+    "womKey": "scorpia"
   },
   {
     "id": "Scurrius",
     "name": "Scurrius",
-    "womKey": "shellbane_gryphon"
+    "womKey": "scurrius"
   },
   {
     "id": "Shellbane Gryphon",
     "name": "Shellbane Gryphon",
-    "womKey": "skotizo"
+    "womKey": "shellbane_gryphon"
   },
   {
     "id": "Skotizo",
     "name": "Skotizo",
-    "womKey": "sol_heredit"
+    "womKey": "skotizo"
   },
   {
     "id": "Sol Heredit",
     "name": "Sol Heredit",
-    "womKey": "spindel"
+    "womKey": "sol_heredit"
   },
   {
     "id": "Spindel",
     "name": "Spindel",
-    "womKey": "tempoross"
+    "womKey": "spindel"
   },
   {
     "id": "Tempoross",
     "name": "Tempoross",
-    "womKey": "the_gauntlet"
+    "womKey": "tempoross"
   },
   {
     "id": "The Corrupted Gauntlet",
     "name": "The Corrupted Gauntlet",
-    "womKey": "the_fractured_archive"
+    "womKey": "the_corrupted_gauntlet"
   },
   {
     "id": "The Fractured Archive",
     "name": "The Fractured Archive",
-    "womKey": "the_hueycoatl"
+    "womKey": "the_fractured_archive"
   },
   {
     "id": "The Gauntlet",
     "name": "The Gauntlet",
-    "womKey": "the_corrupted_gauntlet"
+    "womKey": "the_gauntlet"
   },
   {
     "id": "The Hueycoatl",
     "name": "The Hueycoatl",
-    "womKey": "kalphite_queen"
+    "womKey": "the_hueycoatl"
   },
   {
     "id": "The Leviathan",

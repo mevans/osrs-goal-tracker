@@ -43,8 +43,11 @@ export function parseWomBossNames(source: string): Record<string, string> {
   if (bossStart < 0 || bossEnd < 0) {
     throw new Error('Could not find Boss enum in WOM utils');
   }
-  const keys = [...source.slice(bossStart, bossEnd).matchAll(/:\s*'([a-z0-9_]+)'/g)].map(
-    (m) => m[1]!,
+  const enumToKey = Object.fromEntries(
+    [...source.slice(bossStart, bossEnd).matchAll(/([A-Z0-9_]+):\s*'([a-z0-9_]+)'/g)].map((m) => [
+      m[1]!,
+      m[2]!,
+    ]),
   );
 
   const propsStart = source.indexOf('const BossProps = mapValues({');
@@ -52,14 +55,26 @@ export function parseWomBossNames(source: string): Record<string, string> {
   if (propsStart < 0 || propsEnd < 0) {
     throw new Error('Could not find BossProps in WOM utils');
   }
-  const names = [...source.slice(propsStart, propsEnd).matchAll(/name:\s*(['"])(.*?)\1/g)].map(
-    (m) => m[2]!,
-  );
 
-  if (keys.length === 0 || keys.length !== names.length) {
-    throw new Error(`WOM name parse mismatch (${keys.length} keys, ${names.length} names)`);
+  const names: Record<string, string> = {};
+  for (const match of source
+    .slice(propsStart, propsEnd)
+    .matchAll(/\[Boss\.([A-Z0-9_]+)\]:\s*\{\s*name:\s*(['"])(.*?)\2/g)) {
+    const enumName = match[1]!;
+    const key = enumToKey[enumName];
+    if (!key) {
+      throw new Error(`WOM BossProps entry ${enumName} has no Boss enum key`);
+    }
+    names[key] = match[3]!;
   }
-  return Object.fromEntries(keys.map((key, i) => [key, names[i]!]));
+
+  const keys = Object.values(enumToKey);
+  if (keys.length === 0 || keys.length !== Object.keys(names).length) {
+    throw new Error(
+      `WOM name parse mismatch (${keys.length} keys, ${Object.keys(names).length} names)`,
+    );
+  }
+  return names;
 }
 
 export function buildBossList(womKeys: string[], names: Record<string, string> = {}): BossRecord[] {
